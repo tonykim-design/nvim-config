@@ -57,6 +57,15 @@ return require('lazy').setup({
     {'mbbill/undotree'},
     {'tpope/vim-fugitive'},
     {'neovim/nvim-lspconfig'},             -- Required
+    {
+        'mrcjkb/rustaceanvim',
+        -- To avoid being surprised by breaking changes,
+        -- I recommend you set a version range
+        version = '^9',
+        -- This plugin implements proper lazy-loading (see :h lua-plugin-lazy).
+        -- No need for lazy.nvim to lazy-load it.
+        lazy = false,
+    },
     { "rcarriga/nvim-dap-ui", dependencies = {"mfussenegger/nvim-dap", "nvim-neotest/nvim-nio"} },
     {
         "folke/lazydev.nvim",

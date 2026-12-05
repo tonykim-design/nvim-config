@@ -36,4 +36,21 @@ vim.opt.updatetime = 50
 
 vim.opt.colorcolumn ="+1"
 
-vim.opt.clipboard = "unnamedplus"
+vim.api.nvim_create_user_command("DiffDisk", function()
+  local current_buf = vim.api.nvim_get_current_buf()
+  local file_path = vim.api.nvim_buf_get_name(current_buf)
+  local ft = vim.bo[current_buf].filetype
+
+  -- Create a scratch buffer containing the new version from disk
+  local disk_buf = vim.api.nvim_create_buf(false, true)
+  vim.bo[disk_buf].buftype = "nofile"
+  vim.bo[disk_buf].bufhidden = "wipe"
+  vim.bo[disk_buf].filetype = ft
+  vim.api.nvim_buf_set_lines(disk_buf, 0, -1, false, vim.fn.readfile(file_path))
+
+  -- Open side-by-side diff (Left: your current buffer, Right: Codex's version on disk)
+  vim.cmd("vertical rightbelow sbuffer " .. disk_buf)
+  vim.cmd("diffthis")
+  vim.cmd("wincmd p")
+  vim.cmd("diffthis")
+end, {})
